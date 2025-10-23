@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block header %}Confirmar Eliminación de Profesor{% endblock %}
+
+{% block content %}
+<div class="alert alert-error">
+    <h2>¿Está seguro que desea eliminar este profesor?</h2>
+    <p style="margin-top: 15px; font-size: 18px;">
+        <strong>Nombre:</strong> {{ object.nombre_completo }}<br>
+        <strong>Email:</strong> {{ object.email }}<br>
+        <strong>Especialidad:</strong> {{ object.especialidad }}
+    </p>
+    <p style="margin-top: 15px;">
+        <em>Esta acción no se puede deshacer.</em>
+    </p>
+</div>
+
+<form method="post" style="margin-top: 30px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, Eliminar Profesor</button>
+    <a href="{% url 'profesor_listar' %}" class="btn btn-secondary">No, Cancelar</a>
+</form>
+{% endblock %}
