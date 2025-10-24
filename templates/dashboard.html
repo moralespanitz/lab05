@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Sistema de Matrícula{% endblock %}
+
+{% block header %}Sistema de Matrícula Universitaria{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+    <!-- Card Estudiantes -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">👨‍🎓 Estudiantes</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_estudiantes }}</p>
+        <a href="{% url 'estudiante_listar' %}" style="color: white; text-decoration: underline;">Ver todos →</a>
+    </div>
+
+    <!-- Card Profesores -->
+    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">👨‍🏫 Profesores</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_profesores }}</p>
+        <a href="{% url 'profesor_listar' %}" style="color: white; text-decoration: underline;">Ver todos →</a>
+    </div>
+
+    <!-- Card Facultades -->
+    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">🏛️ Facultades</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_facultades }}</p>
+        <a href="/admin/profesores/facultad/" style="color: white; text-decoration: underline;">Ver todas →</a>
+    </div>
+
+    <!-- Card Carreras -->
+    <div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">🎓 Carreras</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_carreras }}</p>
+        <a href="/admin/profesores/carrera/" style="color: white; text-decoration: underline;">Ver todas →</a>
+    </div>
+
+    <!-- Card Cursos -->
+    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">📚 Cursos</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_cursos }}</p>
+        <a href="{% url 'curso_listar' %}" style="color: white; text-decoration: underline;">Ver todos →</a>
+    </div>
+
+    <!-- Card Secciones -->
+    <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: white; margin-bottom: 10px;">📝 Secciones</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0;">{{ total_secciones }}</p>
+        <a href="/admin/profesores/seccion/" style="color: white; text-decoration: underline;">Ver todas →</a>
+    </div>
+
+    <!-- Card Matrículas -->
+    <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: #333; margin-bottom: 10px;">✍️ Matrículas</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0; color: #333;">{{ total_matriculas }}</p>
+        <a href="{% url 'matricula_listar' %}" style="color: #333; text-decoration: underline;">Ver todas →</a>
+    </div>
+
+    <!-- Card Pagos -->
+    <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="color: #333; margin-bottom: 10px;">💰 Pagos Procesados</h3>
+        <p style="font-size: 36px; font-weight: bold; margin: 15px 0; color: #333;">{{ total_pagos_procesados }}</p>
+        <a href="/admin/profesores/pago/" style="color: #333; text-decoration: underline;">Ver todos →</a>
+    </div>
+</div>
+
+<!-- Accesos Rápidos -->
+<div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;">
+    <h2>🚀 Accesos Rápidos</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <a href="/admin/" class="btn">🔐 Admin Django</a>
+        <a href="{% url 'estudiante_listar' %}" class="btn">👨‍🎓 Estudiantes</a>
+        <a href="{% url 'profesor_listar' %}" class="btn">👨‍🏫 Profesores</a>
+        <a href="{% url 'matricula_listar' %}" class="btn">✍️ Matrículas</a>
+        <a href="{% url 'curso_listar' %}" class="btn">📚 Cursos</a>
+        <a href="/admin/profesores/calificacion/" class="btn">📊 Calificaciones</a>
+    </div>
+</div>
+
+<!-- Últimas Matrículas -->
+{% if ultimas_matriculas %}
+<div style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    <h2>📋 Últimas Matrículas</h2>
+    <table style="margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Curso</th>
+                <th>Sección</th>
+                <th>Profesor</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Costo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for matricula in ultimas_matriculas %}
+            <tr>
+                <td>{{ matricula.estudiante.nombre_completo }}</td>
+                <td>{{ matricula.seccion.curso.codigo }} - {{ matricula.seccion.curso.nombre }}</td>
+                <td>{{ matricula.seccion.codigo }}</td>
+                <td>{{ matricula.seccion.profesor.nombre_completo }}</td>
+                <td>{{ matricula.fecha_matricula|date:"d/m/Y" }}</td>
+                <td>
+                    <span style="padding: 5px 10px; border-radius: 5px; font-size: 12px;
+                    {% if matricula.estado == 'PAGADO' %}background: #d4edda; color: #155724;
+                    {% elif matricula.estado == 'COMPLETADO' %}background: #cce5ff; color: #004085;
+                    {% elif matricula.estado == 'PENDIENTE' %}background: #fff3cd; color: #856404;
+                    {% else %}background: #f8d7da; color: #721c24;{% endif %}">
+                        {{ matricula.get_estado_display }}
+                    </span>
+                </td>
+                <td>S/. {{ matricula.costo }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

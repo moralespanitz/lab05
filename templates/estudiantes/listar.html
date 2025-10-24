@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Estudiantes{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    <a href="/admin/profesores/estudiante/add/" class="btn">+ Agregar Estudiante</a>
+</div>
+
+<h2>Lista de Estudiantes ({{ estudiantes|length }})</h2>
+
+{% if estudiantes %}
+<table>
+    <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Fecha Nacimiento</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.dni }}</td>
+            <td><strong>{{ estudiante.nombre_completo }}</strong></td>
+            <td>{{ estudiante.email }}</td>
+            <td>{{ estudiante.telefono|default:"-" }}</td>
+            <td>{{ estudiante.fecha_nacimiento|date:"d/m/Y" }}</td>
+            <td>{{ estudiante.direccion|truncatewords:5 }}</td>
+            <td>
+                <a href="/admin/profesores/estudiante/{{ estudiante.id }}/change/" class="btn btn-warning">Ver/Editar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<div style="margin-top: 20px; text-align: center;">
+    {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn">Primera</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn">Anterior</a>
+    {% endif %}
+
+    <span style="margin: 0 10px;">
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn">Siguiente</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn">Última</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="alert alert-info">
+    <p>No hay estudiantes registrados. <a href="/admin/profesores/estudiante/add/">Agregar el primero</a></p>
+</div>
+{% endif %}
+{% endblock %}

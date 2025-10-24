@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Matrículas{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    <a href="/admin/profesores/matricula/add/" class="btn">+ Nueva Matrícula</a>
+</div>
+
+<h2>Lista de Matrículas ({{ matriculas|length }})</h2>
+
+{% if matriculas %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Curso</th>
+            <th>Sección</th>
+            <th>Profesor</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Costo</th>
+            <th>Método Pago</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for matricula in matriculas %}
+        <tr>
+            <td>{{ matricula.id }}</td>
+            <td><strong>{{ matricula.estudiante.nombre_completo }}</strong><br><small>{{ matricula.estudiante.dni }}</small></td>
+            <td>{{ matricula.seccion.curso.codigo }}<br><small>{{ matricula.seccion.curso.nombre }}</small></td>
+            <td>{{ matricula.seccion.codigo }}<br><small>{{ matricula.seccion.periodo_academico }}</small></td>
+            <td>{{ matricula.seccion.profesor.nombre_completo }}</td>
+            <td>{{ matricula.fecha_matricula|date:"d/m/Y" }}</td>
+            <td>
+                <span style="padding: 5px 10px; border-radius: 5px; font-size: 12px;
+                {% if matricula.estado == 'PAGADO' %}background: #d4edda; color: #155724;
+                {% elif matricula.estado == 'COMPLETADO' %}background: #cce5ff; color: #004085;
+                {% elif matricula.estado == 'PENDIENTE' %}background: #fff3cd; color: #856404;
+                {% else %}background: #f8d7da; color: #721c24;{% endif %}">
+                    {{ matricula.get_estado_display }}
+                </span>
+            </td>
+            <td>S/. {{ matricula.costo }}</td>
+            <td>{{ matricula.metodo_pago|default:"-" }}</td>
+            <td>
+                <a href="/admin/profesores/matricula/{{ matricula.id }}/change/" class="btn btn-warning">Ver</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if is_paginated %}
+<div style="margin-top: 20px; text-align: center;">
+    {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn">Primera</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn">Anterior</a>
+    {% endif %}
+
+    <span style="margin: 0 10px;">
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn">Siguiente</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn">Última</a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="alert alert-info">
+    <p>No hay matrículas registradas. <a href="/admin/profesores/matricula/add/">Crear la primera</a></p>
+</div>
+{% endif %}
+{% endblock %}

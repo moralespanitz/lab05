@@ -4,31 +4,34 @@
 
 {% block content %}
 <div style="margin-bottom: 20px;">
-    <a href="{% url 'profesor_crear' %}" class="btn">Agregar Nuevo Profesor</a>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">← Volver al Dashboard</a>
+    <a href="{% url 'profesor_crear' %}" class="btn">+ Agregar Nuevo Profesor</a>
 </div>
+
+<h2>Lista de Profesores ({{ profesores|length }})</h2>
 
 {% if profesores %}
 <table>
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Apellido</th>
+            <th>DNI</th>
+            <th>Nombre Completo</th>
             <th>Email</th>
+            <th>Teléfono</th>
             <th>Especialidad</th>
-            <th>Fecha Registro</th>
+            <th>Título Académico</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
         {% for profesor in profesores %}
         <tr>
-            <td>{{ profesor.id }}</td>
-            <td>{{ profesor.nombre }}</td>
-            <td>{{ profesor.apellido }}</td>
+            <td>{{ profesor.dni }}</td>
+            <td><strong>{{ profesor.nombre_completo }}</strong></td>
             <td>{{ profesor.email }}</td>
-            <td>{{ profesor.especialidad }}</td>
-            <td>{{ profesor.fecha_registro|date:"d/m/Y H:i" }}</td>
+            <td>{{ profesor.telefono|default:"-" }}</td>
+            <td>{{ profesor.especialidad|default:"-" }}</td>
+            <td>{{ profesor.titulo_academico|default:"-" }}</td>
             <td>
                 <a href="{% url 'profesor_editar' profesor.pk %}" class="btn btn-warning">Editar</a>
                 <a href="{% url 'profesor_eliminar' profesor.pk %}" class="btn btn-danger">Eliminar</a>
